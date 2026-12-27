@@ -1,0 +1,49 @@
+filters:
+  and:
+    - file.inFolder("clases/Matematica/Desarrollos")
+    - seccion == "2do"
+    - desarrollada == false
+views:
+  - type: table
+    name: Tabla
+    groupBy:
+      property: momento
+      direction: ASC
+    order:
+      - desarrollada
+      - file.name
+      - encuentro
+      - clase
+      - tecnica
+      - potencialidad
+    sort:
+      - property: encuentro
+        direction: ASC
+    columnSize:
+      file.name: 530
+  - type: cards
+    name: Tarjetas
+    groupBy:
+      property: momento
+      direction: ASC
+    order:
+      - file.name
+      - desarrollada
+      - encuentro
+      - clase
+      - tecnica
+      - potencialidad
+    sort:
+      - property: encuentro
+        direction: ASC
+    imageAspectRatio: 1.1
+    cardSize: 370
+  - type: list
+    name: Lista
+    order:
+      - desarrollada
+      - file.name
+      - encuentro
+      - clase
+    markers: number
+    indentProperties: false
